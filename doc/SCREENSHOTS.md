@@ -1,24 +1,82 @@
-# Screenshot checklist
+# REST verification evidence
 
-Only save actual screenshots. Do not draw replacement screens or fabricate GitHub history.
-On macOS use Shift-Command-4, then Space for a window, or select the relevant area.
-Move the resulting PNG into this directory with the names below.
+Captured on 6 December 2026 against the actual local service on port 8080.
 
-- [x] `01-application.jpg`: open http://localhost:8080 with the heading and table visible.
-- [x] `02-create.jpg`: add a temporary student and capture the new row and success notification.
-- [x] `03-read.jpg`: show the table with all student columns.
-- [x] `04-update.jpg`: select the temporary student, change Course, save, and capture the updated row.
-- [x] `05-delete.jpg`: capture the confirmation dialog; confirm deletion and optionally add `05-delete-result.jpg` (captured).
-- [ ] `06-startup-logs.png`: show the actual terminal containing the successful Spring Boot startup and port 8080.
-- [x] `07-github-both-contributors.png`: supplied screenshot of the main branch history
-  showing commits by both valeriia73438 and 73952id after the partner PR was merged.
+The HTTP screenshots show browser-rendered reports of actual requests and responses
+captured by `scripts/verify_api.py`; they are not Postman screenshots.
+Raw headers and bodies are in [http-transcript.txt](rest/http-transcript.txt).
+The full successful test log is [maven-tests.txt](rest/maven-tests.txt).
 
-Also check that an empty form and an invalid email cannot be saved, and that Cancel
-in the delete dialog preserves the record. Do not include credentials or private browser tabs.
+## Actual Java 21 / Spring Boot startup and file H2 log
 
-- [x] `08-validation.jpg`: genuine empty-form validation errors.
-- [x] `09-java-and-test-command.png`: owner-supplied screenshot of Java 21 and `./mvnw clean test` starting.
-- [x] `10-tests-build-success.png`: owner-supplied screenshot showing 7 tests, 0 failures, 0 errors, and BUILD SUCCESS.
+![Actual Java 21 / Spring Boot startup and file H2 log](rest/00-local-startup.jpg)
 
-The automated browser captures are JPEG files. The terminal screenshot remains manual
-because computer-use access to Terminal was denied. Capture it using the checklist above.
+## Existing Vaadin GUI running locally
+
+![Existing Vaadin GUI running locally](rest/01-local-gui.jpg)
+
+## POST: 201 and Location
+
+![POST: 201 and Location](rest/02-post.jpg)
+
+## GET list: 200
+
+![GET list: 200](rest/03-get-list.jpg)
+
+## GET by ID: 200
+
+![GET by ID: 200](rest/04-get-id.jpg)
+
+## PUT: 200, URL ID overrides the supplied body ID
+
+![PUT: 200, URL ID overrides the supplied body ID](rest/05-put.jpg)
+
+## Mixed-case substring filter: 200
+
+![Mixed-case substring filter: 200](rest/06-filter.jpg)
+
+## Validation: invalid email returns 400
+
+![Validation: invalid email returns 400](rest/07-invalid-body.jpg)
+
+## Missing ID returns 404
+
+![Missing ID returns 404](rest/08-not-found.jpg)
+
+## DELETE: 204 and empty body
+
+![DELETE: 204 and empty body](rest/09-delete.jpg)
+
+## Deleted ID returns 404
+
+![Deleted ID returns 404](rest/10-deleted-not-found.jpg)
+
+## Public application metadata: student ID 73438, version 2.0.0
+
+![Public application metadata: student ID 73438, version 2.0.0](rest/11-info.jpg)
+
+## POST creates John SharedStorage with ID 5
+
+![POST creates John SharedStorage with ID 5](rest/12-shared-storage-api.jpg)
+
+## The same ID 5 is visible in the Vaadin GUI after page refresh
+
+![The same ID 5 is visible in the Vaadin GUI after page refresh](rest/13-shared-storage-gui.jpg)
+
+## Create through the GUI
+
+![Create through the GUI](rest/14-gui-create.jpg)
+
+## Update through the GUI
+
+![Update through the GUI](rest/15-gui-update.jpg)
+
+## Delete through the GUI
+
+![Delete through the GUI](rest/16-gui-delete.jpg)
+
+## Statistics
+
+Pending Maria's Pull Request, merge, HTTP verification and screenshot.
+
+Historical screenshots in `original-assignment/` belong to the previous assignment.

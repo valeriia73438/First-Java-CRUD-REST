@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8"><style>body{font:16px system-ui;margin:32px;background:#f4f6fa;color:#172135}pre{white-space:pre-wrap;background:white;border:1px solid #ccd3de;border-radius:8px;padding:24px;font:15px monospace}h1{font-size:25px}p{color:#4b5563}</style><h1>First Java CRUD REST · 05-put</h1><p>Actual local HTTP request and response · 2026-12-06T12:47:09.701235+00:00</p><pre>PUT http://localhost:8080/api/students/4
+Request JSON:
+{
+  &quot;firstName&quot;: &quot;John&quot;,
+  &quot;lastName&quot;: &quot;ApiEvidence&quot;,
+  &quot;email&quot;: &quot;john.api@example.com&quot;,
+  &quot;course&quot;: &quot;Advanced REST&quot;,
+  &quot;id&quot;: 999999
+}
+
+HTTP 200 
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Sun, 06 Dec 2026 12:47:09 GMT
+Connection: close
+
+{
+  &quot;id&quot;: 4,
+  &quot;firstName&quot;: &quot;John&quot;,
+  &quot;lastName&quot;: &quot;ApiEvidence&quot;,
+  &quot;email&quot;: &quot;john.api@example.com&quot;,
+  &quot;course&quot;: &quot;Advanced REST&quot;
+}</pre>
