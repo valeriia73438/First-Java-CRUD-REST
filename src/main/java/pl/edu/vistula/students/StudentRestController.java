@@ -18,6 +18,13 @@ public class StudentRestController {
         return service.findByName(name);
     }
 
+    @GetMapping("/statistics")
+    public StudentStatistics statistics() {
+        return new StudentStatistics(service.count(), "73952");
+    }
+
+    public record StudentStatistics(long totalStudents, String contributorStudentId) { }
+
     @GetMapping("/{id}")
     public Student get(@PathVariable Long id) { return service.findById(id); }
 

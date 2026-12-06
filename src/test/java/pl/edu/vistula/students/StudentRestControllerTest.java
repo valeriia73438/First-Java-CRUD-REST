@@ -29,6 +29,29 @@ class StudentRestControllerTest {
         """;
 
     @Test
+    void statisticsTracksStudentCreationAndDeletion() throws Exception {
+        String statisticsPath = "/api/students/statistics";
+        String initialResponse = mvc.perform(get(statisticsPath))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.totalStudents").isNumber())
+            .andExpect(jsonPath("$.contributorStudentId").value("73952"))
+            .andReturn().getResponse().getContentAsString();
+        long baseline = mapper.readTree(initialResponse).get("totalStudents").asLong();
+
+        String createdResponse = mvc.perform(post("/api/students")
+                .contentType(MediaType.APPLICATION_JSON).content(BODY))
+            .andExpect(status().isCreated())
+            .andReturn().getResponse().getContentAsString();
+        long id = mapper.readTree(createdResponse).get("id").asLong();
+        mvc.perform(get(statisticsPath)).andExpect(status().isOk())
+            .andExpect(jsonPath("$.totalStudents").value(baseline + 1));
+
+        mvc.perform(delete("/api/students/{id}", id)).andExpect(status().isNoContent());
+        mvc.perform(get(statisticsPath)).andExpect(status().isOk())
+            .andExpect(jsonPath("$.totalStudents").value(baseline));
+    }
+
+    @Test
     void crudUsesSharedStorageAndUrlId() throws Exception {
         String response = mvc.perform(post("/api/students").contentType(MediaType.APPLICATION_JSON).content(BODY))
             .andExpect(status().isCreated()).andExpect(header().exists("Location"))

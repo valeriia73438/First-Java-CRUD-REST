@@ -31,6 +31,10 @@ public class StudentService {
             || student.getLastName().toLowerCase(Locale.ROOT).contains(query)).toList();
     }
 
+    public long count() {
+        return repository.count();
+    }
+
     public Student findById(Long id) {
         return repository.findById(id).orElseThrow(() ->
             new ResponseStatusException(HttpStatus.NOT_FOUND, "Student not found"));
