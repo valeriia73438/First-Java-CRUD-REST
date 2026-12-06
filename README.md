@@ -97,17 +97,23 @@ To inspect the 201 Location header, use `curl -i` with the POST request.
 They verify CRUD, validation, filtering, missing records, client-supplied IDs, `/api/info`, and statistics before POST, after POST and after DELETE.
 The real running service was also exercised over HTTP, and GUI create/update/delete were checked in a browser.
 
-```sh
-./mvnw test
-# In another terminal while the service is running (requires Python 3):
-python3 scripts/verify_api.py
-```
+Run the automated checks with `./mvnw test` and repeat the curl requests above to test the running API.
+The screenshots below show the actual running GUI and browser-rendered reports of real HTTP responses.
 
-The HTTP script creates and deletes a demonstration record, then keeps a `John SharedStorage`
-record for checking in the GUI. Repeated runs create another shared-storage demonstration record.
-It saves actual HTTP responses, headers, and HTML reports in `doc/rest`.
-Screenshots of those reports and of the running GUI are indexed in [doc/SCREENSHOTS.md](doc/SCREENSHOTS.md).
-The original assignment evidence is retained separately in `doc/original-assignment`.
+| Requirement | Screenshot |
+| --- | --- |
+| Local startup | [Spring Boot startup](doc/rest/00-local-startup.jpg) |
+| Running GUI | [Student directory](doc/rest/01-local-gui.jpg) |
+| POST: 201 with Location | [Create](doc/rest/02-post.jpg) |
+| GET list and by ID | [List](doc/rest/03-get-list.jpg), [By ID](doc/rest/04-get-id.jpg) |
+| PUT: 200 | [Update](doc/rest/05-put.jpg) |
+| Name filtering | [Mixed-case substring filter](doc/rest/06-filter.jpg) |
+| Errors: 400 and 404 | [Validation](doc/rest/07-invalid-body.jpg), [Missing ID](doc/rest/08-not-found.jpg) |
+| DELETE: 204 | [Delete](doc/rest/09-delete.jpg), [404 after deletion](doc/rest/10-deleted-not-found.jpg) |
+| Public metadata | [Application info](doc/rest/11-info.jpg) |
+| Shared API and GUI data | [Created through API](doc/rest/12-shared-storage-api.jpg), [Same record in GUI](doc/rest/13-shared-storage-gui.jpg) |
+| GUI CRUD | [Create](doc/rest/14-gui-create.jpg), [Update](doc/rest/15-gui-update.jpg), [Delete](doc/rest/16-gui-delete.jpg) |
+| Dynamic statistics | [Before POST: 3](doc/rest/statistics/01-before-create.jpg), [After POST: 4](doc/rest/statistics/02-after-create.jpg), [After DELETE: 3](doc/rest/statistics/03-after-delete.jpg) |
 
 ## Team collaboration — completed
 
@@ -126,9 +132,8 @@ Student equivalent; Maria's customer project uses `/api/customers/statistics` an
 
 The incoming PR was reviewed, all 12 tests passed, and real HTTP requests confirmed
 counts **3 → 4 → 3** before creation, after POST and after DELETE, always with contributor ID `"73952"`.
-The three screenshots and complete request transcript are in `doc/rest/statistics` and
-indexed in [doc/SCREENSHOTS.md](doc/SCREENSHOTS.md).
-See [doc/COLLABORATION.md](doc/COLLABORATION.md) for the recorded review and merge details.
+The three statistics screenshots are linked in the evidence table above.
+Statistics verification used port 8082 with a separate local H2 file; the earlier CRUD/GUI screenshots used port 8080.
 
 ## Code map
 
@@ -140,8 +145,6 @@ See [doc/COLLABORATION.md](doc/COLLABORATION.md) for the recorded review and mer
 - `InfoController.java`: public application metadata from configuration.
 - `ApiExceptionHandler.java`: JSON errors for validation, malformed requests and missing IDs.
 - `src/test/java`: service, GUI and REST tests.
-
-See [doc/ARCHITECTURE.md](doc/ARCHITECTURE.md) for a short Russian explanation of the code and practical assessment exercises.
 
 For Platon, choose **Online text submission** and submit only this public repository URL:
 https://github.com/valeriia73438/First-Java-CRUD-REST
