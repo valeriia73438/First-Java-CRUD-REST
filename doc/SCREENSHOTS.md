@@ -1,6 +1,7 @@
 # REST verification evidence
 
-Captured on 6 December 2026 against the actual local service on port 8080.
+Captured on 6 December 2026. Initial CRUD/GUI evidence uses port 8080;
+statistics review evidence uses port 8082 with a separate local H2 file.
 
 The HTTP screenshots show browser-rendered reports of actual requests and responses
 captured by `scripts/verify_api.py`; they are not Postman screenshots.
@@ -77,6 +78,31 @@ The full successful test log is [maven-tests.txt](rest/maven-tests.txt).
 
 ## Statistics
 
-Pending Maria's Pull Request, merge, HTTP verification and screenshot.
+Maria's [PR #1](https://github.com/valeriia73438/First-Java-CRUD-REST/pull/1) is merged.
+These are browser screenshots of reports containing actual HTTP requests and responses
+from the reviewed PR, whose application code is now in main.
+All responses were HTTP 200 with contributorStudentId `"73952"`.
+
+| Stage | totalStudents |
+| --- | --- |
+| Before POST | 3 |
+| After POST (201) | 4 |
+| After DELETE (204) | 3 |
+
+Raw requests and responses: [statistics/http-transcript.txt](rest/statistics/http-transcript.txt).
+Successful 12-test logs: [reviewed PR](rest/statistics/maven-tests.txt) and
+[merged main](rest/statistics/maven-merged-tests.txt).
+
+### Before creation
+
+![Statistics before creation: 3 students](rest/statistics/01-before-create.jpg)
+
+### After creation
+
+![Statistics after creation: 4 students](rest/statistics/02-after-create.jpg)
+
+### After deletion
+
+![Statistics after deletion: 3 students](rest/statistics/03-after-delete.jpg)
 
 Historical screenshots in `original-assignment/` belong to the previous assignment.

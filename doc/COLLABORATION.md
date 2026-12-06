@@ -1,30 +1,39 @@
-# REST collaboration checklist
+# REST collaboration record
 
-Owner: valeriia73438, student ID 73438. Partner: Maria.
+Owner: valeriia73438, student ID 73438. Partner: Maria (73952id), student ID 73952.
 
-Status: pending partner exchange. No REST statistics contribution or merged PR is claimed yet.
+Both required REST Pull Requests are **Merged**, verified on GitHub on 6 December 2026.
 
-## Maria's PR into this repository
+| Direction | Pull Request | Merged (Europe/Warsaw) |
+| --- | --- | --- |
+| Maria → this repository | [Add dynamic student statistics endpoint](https://github.com/valeriia73438/First-Java-CRUD-REST/pull/1) | 6 December 2026, 14:39 |
+| valeriia73438 → Maria's repository | [Add dynamic customer statistics endpoint](https://github.com/73952id/First-Java-CRUD-REST/pull/1) | 6 December 2026, 14:25 |
 
-1. Create a branch in a fork or a permitted checkout using Maria's own account and Git identity.
-2. Implement `GET /api/students/statistics` using the shared application data.
-3. Return JSON with dynamic `totalStudents` and Maria's `contributorStudentId`.
-4. Test that POST increases the count and DELETE decreases it; do not hardcode the count.
-5. Add a genuine screenshot in `doc/rest` and open a Pull Request.
-6. The owner reviews the diff, runs tests and checks HTTP behaviour, then merges it.
-7. Record the merged PR link in the README and update the routes table and evidence index.
+## Incoming review and verification
 
-## Reciprocal contribution
+Reviewed Maria's commit `588d093d4f5d6ee2023f9458f7fd06627dda65b6` before merging.
+It changes only the student controller, service and REST integration tests.
+No blocking defects were found. The owner explicitly confirmed review and merge.
+Merge commit: `f9bfd97`.
 
-The owner implements equivalent statistics in Maria's repository through a separate PR,
-using her own identity. Maria reviews and merges it. Record the second merged PR URL in the README.
-The URL of Maria's REST repository is needed for this later exchange.
+- `GET /api/students/statistics` returns HTTP 200, numeric `totalStudents` and string `contributorStudentId` equal to `"73952"`.
+- `StudentService.count()` calls `StudentRepository.count()` against the same application database as CRUD and the GUI.
+- The literal statistics route is compatible with `GET /api/students/{id}`.
+- All 12 automated tests passed on Java 21, including the existing CRUD, validation and GUI tests.
+- Real HTTP verification on port 8082 confirmed counts 3 → 4 → 3. POST returned 201, GET by the created ID returned 200, DELETE returned 204.
+- Review used a separate local H2 file (`data/review-statistics.mv.db`) so the previously running application database was preserved. The GUI and REST API of that instance share its H2 database.
 
-## Final submission check
+The Student entity and `/api/students` routes were retained from the original application,
+as permitted by the assignment. The equivalent customer contribution in Maria's repository
+returns numeric `totalCustomers` and contributor ID `"73438"` through the same repository/service pattern.
 
-- Both REST contributions are visible in merged Pull Request history.
-- Statistics returns a dynamic count and the real contributor's student ID.
-- The statistics screenshot is committed and README links both merged PRs.
-- Submit only the new public repository URL to Platon.
+## Evidence and submission
 
-The files in `original-assignment/` document the earlier CRUD assignment only.
+The three statistics screenshots, captured HTTP transcript and test log are in `doc/rest/statistics`.
+See [SCREENSHOTS.md](SCREENSHOTS.md) for the complete evidence index.
+Both actual merged PR links are included in the repository README.
+
+Choose Online text submission in Platon and submit only:
+https://github.com/valeriia73438/First-Java-CRUD-REST
+
+Files in `original-assignment/` are historical evidence for the earlier CRUD assignment.

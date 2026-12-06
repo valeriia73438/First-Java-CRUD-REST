@@ -53,6 +53,7 @@ All four text fields are required. Names/course are limited to 100 characters an
 | PUT | `/api/students/{id}` | 200 | Replace all four fields; URL ID takes precedence over body ID |
 | DELETE | `/api/students/{id}` | 204 | Delete; empty response body; 404 if missing |
 | GET | `/api/students?name=John` | 200 | Case-insensitive substring in first name or surname |
+| GET | `/api/students/statistics` | 200 | Dynamic totalStudents and contributorStudentId |
 | GET | `/api/info` | 200 | studentId, applicationName, version |
 
 An absent or blank `name` returns all students. A filter with no matches returns `[]`.
@@ -70,6 +71,7 @@ or existing database. Python 3 is used only to read the JSON ID.
 BASE=http://localhost:8080
 curl -i "$BASE/api/info"
 curl -i "$BASE/api/students"
+curl -i "$BASE/api/students/statistics"
 
 created=$(curl --fail-with-body -sS -X POST "$BASE/api/students" \
   -H 'Content-Type: application/json' \
@@ -91,8 +93,8 @@ To inspect the 201 Location header, use `curl -i` with the POST request.
 
 ## Verification and screenshots
 
-**11 automated tests passed** on Java 21: existing service and GUI tests plus REST integration tests.
-They verify CRUD, validation, filtering, missing records, client-supplied IDs and `/api/info`.
+**12 automated tests passed** on Java 21: existing service and GUI tests plus REST integration tests.
+They verify CRUD, validation, filtering, missing records, client-supplied IDs, `/api/info`, and statistics before POST, after POST and after DELETE.
 The real running service was also exercised over HTTP, and GUI create/update/delete were checked in a browser.
 
 ```sh
@@ -107,34 +109,39 @@ It saves actual HTTP responses, headers, and HTML reports in `doc/rest`.
 Screenshots of those reports and of the running GUI are indexed in [doc/SCREENSHOTS.md](doc/SCREENSHOTS.md).
 The original assignment evidence is retained separately in `doc/original-assignment`.
 
-## Team collaboration — pending exchange
+## Team collaboration — completed
 
-Maria will implement **GET `/api/students/statistics`** in this repository through her own PR.
-The equivalent student response should include a dynamically calculated `totalStudents`
-and her `contributorStudentId`. The endpoint is intentionally not implemented in the initial extension.
-The repository owner must review and merge that PR and implement the equivalent endpoint
-in Maria's repository through another PR.
+Both REST contributions were merged on 6 December 2026:
 
-| Required contribution | Merged Pull Request |
+| Contribution | Merged Pull Request |
 | --- | --- |
-| Maria → this REST repository: statistics | Pending partner exchange |
-| valeriia73438 → Maria's repository: equivalent statistics | Pending partner exchange |
+| Maria (73952id, student ID 73952) → this repository: student statistics | [PR #1](https://github.com/valeriia73438/First-Java-CRUD-REST/pull/1) |
+| valeriia73438 (student ID 73438) → Maria's repository: customer statistics | [PR #1](https://github.com/73952id/First-Java-CRUD-REST/pull/1) |
 
-Statistics verification and its screenshot are pending Maria's contribution.
-The previous assignment's Pull Requests do not fulfil this REST collaboration requirement.
-Replace both pending entries with the actual merged PR links after the exchange.
-See [doc/COLLABORATION.md](doc/COLLABORATION.md) for the checklist.
+Maria's `GET /api/students/statistics` returns HTTP 200 and JSON such as
+`{"totalStudents":3,"contributorStudentId":"73952"}`. The total is a JSON number,
+calculated on each request by `StudentRepository.count()` through `StudentService.count()`.
+The literal `/statistics` route coexists with `/{id}`. This project uses the permitted
+Student equivalent; Maria's customer project uses `/api/customers/statistics` and `totalCustomers`.
+
+The incoming PR was reviewed, all 12 tests passed, and real HTTP requests confirmed
+counts **3 → 4 → 3** before creation, after POST and after DELETE, always with contributor ID `"73952"`.
+The three screenshots and complete request transcript are in `doc/rest/statistics` and
+indexed in [doc/SCREENSHOTS.md](doc/SCREENSHOTS.md).
+See [doc/COLLABORATION.md](doc/COLLABORATION.md) for the recorded review and merge details.
 
 ## Code map
 
 - `Student.java`: JPA entity and Jakarta validation constraints.
 - `StudentRepository.java`: shared Spring Data JPA storage.
-- `StudentService.java`: CRUD, filtering, transactional update/delete and 404 lookup.
+- `StudentService.java`: CRUD, filtering, dynamic count, transactional update/delete and 404 lookup.
 - `StudentView.java`: existing Vaadin GUI using the same service.
-- `StudentRestController.java`: HTTP routes, 201 Location and 204 deletion.
+- `StudentRestController.java`: HTTP routes, statistics response, 201 Location and 204 deletion.
 - `InfoController.java`: public application metadata from configuration.
 - `ApiExceptionHandler.java`: JSON errors for validation, malformed requests and missing IDs.
 - `src/test/java`: service, GUI and REST tests.
 
-For Platon, submit only this public repository URL after completing the collaboration exchange:
+See [doc/ARCHITECTURE.md](doc/ARCHITECTURE.md) for a short Russian explanation of the code and practical assessment exercises.
+
+For Platon, choose **Online text submission** and submit only this public repository URL:
 https://github.com/valeriia73438/First-Java-CRUD-REST
